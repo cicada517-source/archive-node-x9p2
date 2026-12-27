@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CICADA 517 — Архив 02</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #000;
+    color: #fff;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    min-height: 100vh;
+    padding: 35px 18px;
+}
+
+header {
+    max-width: 900px;
+    margin: auto;
+    border-bottom: 1px solid #777;
+    padding-bottom: 20px;
+}
+
+.logo {
+    font-size: 38px;
+    letter-spacing: 12px;
+}
+
+.triangle {
+    margin-right: 12px;
+}
+
+h1 {
+    font-size: 23px;
+    font-weight: normal;
+    letter-spacing: 8px;
+    margin-top: 35px;
+}
+
+.subtitle {
+    color: #888;
+    letter-spacing: 3px;
+    margin: 25px 0;
+}
+
+.content {
+    max-width: 850px;
+    margin: 35px auto;
+}
+
+.puzzle-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #555;
+}
+
+.download {
+    display: inline-block;
+    margin-top: 15px;
+    color: #aaa;
+    text-decoration: none;
+    border-bottom: 1px solid #777;
+    padding: 8px;
+}
+
+.download:hover {
+    color: white;
+}
+
+input {
+    display: block;
+    width: 260px;
+    max-width: 100%;
+    margin: 30px auto 12px;
+    padding: 14px;
+    background: #080808;
+    border: 1px solid #777;
+    color: white;
+    font-size: 17px;
+    text-align: center;
+}
+
+button {
+    padding: 12px 30px;
+    background: black;
+    border: 1px solid white;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: white;
+    color: black;
+}
+
+#result {
+    margin-top: 25px;
+    color: #aaa;
+}
+
+#next {
+    display: none;
+    color: white;
+    margin-top: 20px;
+    text-decoration: underline;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">
+        <span class="triangle">△</span>517
+    </div>
+</header>
+
+<h1>АРХИВ №02</h1>
+
+<div class="subtitle">
+    Иногда истина скрыта на виду.
+</div>
+
+<main class="content">
+
+    <img
+        src="archive02.webp"
+        alt="Архивное изображение"
+        class="puzzle-image"
+    >
+
+    <a
+        class="download"
+        href="archive02.webp"
+        download="archive02.webp"
+    >
+        Сохранить изображение
+    </a>
+
+    <input
+        type="text"
+        id="answer"
+        placeholder="Введите ответ"
+        autocomplete="off"
+    >
+
+    <button onclick="checkAnswer()">
+        Проверить
+    </button>
+
+    <div id="result"></div>
+
+    <a
+        id="next"
+        href="https://cicada517-source.github.io/Website-517-3/"
+    >
+        Перейти к следующему архиву
+    </a>
+
+</main>
+
+<script>
+function checkAnswer() {
+    const answer = document
+        .getElementById("answer")
+        .value.trim();
+
+    const result = document.getElementById("result");
+    const next = document.getElementById("next");
+
+    if (answer === "72") {
+        result.textContent = "ДОСТУП РАЗРЕШЁН";
+        next.style.display = "inline-block";
+    } else {
+        result.textContent = "НЕВЕРНЫЙ ОТВЕТ";
+        next.style.display = "none";
+    }
+}
+</script>
+
+</body>
+</html>
